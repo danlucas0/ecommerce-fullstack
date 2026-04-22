@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Product {
+  id        Int      @id @default(autoincrement())
+  nome      String
+  descricao String
+  preco     Float
+  imagem    String
+  pedidos   Pedido[]
+}
+
+model Pedido {
+  id        Int      @id @default(autoincrement())
+  produtoId Int
+  metodo    String
+  status    String
+  produto   Product  @relation(fields: [produtoId], references: [id])
+}
