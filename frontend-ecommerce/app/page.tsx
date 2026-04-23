@@ -1,80 +1,72 @@
-'use client'
+import Link from 'next/link';
 
-import { useState } from 'react'
-import { API } from '@/services/api'
-
-export default function Home() {
-  const [metodo, setMetodo] = useState<'pix' | 'card'>('pix')
-  const [resultado, setResultado] = useState<any>(null)
-  const [loading, setLoading] = useState(false)
-
-  async function pagar() {
-    setLoading(true)
-    setResultado(null)
-
-    try {
-      const res = await fetch(`${API}/payment`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          produtoId: 1,
-          metodo,
-        }),
-      })
-
-      const data = await res.json()
-      setResultado(data)
-    } catch (error) {
-      console.error(error)
-      setResultado({ error: 'Erro ao conectar com servidor' })
-    }
-
-    setLoading(false)
-  }
-
+export default function HomePage() {
   return (
-    <div style={{ padding: 30 }}>
-      <h1>💳 Sistema de Pagamento</h1>
+    <main className="min-h-screen px-6 py-10">
+      <div className="mx-auto max-w-6xl">
+        <section className="rounded-3xl border border-white/10 bg-gradient-to-br from-cyan-500/20 to-slate-900 p-10 shadow-2xl">
+          <span className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-300">
+            Sistema de pagamentos
+          </span>
 
-      <h3>Escolha o método:</h3>
+          <h1 className="mt-6 text-5xl font-bold">
+            Plataforma de Pagamentos Digital
+          </h1>
 
-      <select
-        value={metodo}
-        onChange={(e) => setMetodo(e.target.value as 'pix' | 'card')}
-      >
-        <option value="pix">Pix</option>
-        <option value="card">Cartão</option>
-      </select>
+          <p className="mt-4 max-w-2xl text-slate-300">
+            Gerencie produtos, processe pagamentos via Pix ou cartão
+            e acompanhe o histórico de pedidos em uma interface moderna.
+          </p>
 
-      <br /><br />
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link
+              href="/pagamentos"
+              className="rounded-xl bg-cyan-500 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-400"
+            >
+              Ir para pagamentos
+            </Link>
 
-      <button onClick={pagar}>
-        {loading ? 'Processando...' : 'Pagar'}
-      </button>
+            <Link
+              href="/pedidos"
+              className="rounded-xl border border-white/10 bg-white/5 px-6 py-3 font-semibold text-white transition hover:bg-white/10"
+            >
+              Ver pedidos
+            </Link>
+          </div>
+        </section>
 
-      <br /><br />
+        <section className="mt-10 grid gap-6 md:grid-cols-3">
+          <Link
+            href="/produtos"
+            className="rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:bg-white/10"
+          >
+            <h2 className="text-2xl font-bold">Produtos</h2>
+            <p className="mt-2 text-slate-400">
+              Veja o catálogo com imagem, descrição e preço.
+            </p>
+          </Link>
 
-      {resultado && (
-        <div>
-          <h2>Resultado:</h2>
+          <Link
+            href="/pagamentos"
+            className="rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:bg-white/10"
+          >
+            <h2 className="text-2xl font-bold">Pagamentos</h2>
+            <p className="mt-2 text-slate-400">
+              Escolha produto, método e gere o Pix ou confirme cartão.
+            </p>
+          </Link>
 
-          <pre>{JSON.stringify(resultado, null, 2)}</pre>
-
-          {resultado.metodo === 'pix' && (
-            <div>
-              <h3>QR Code:</h3>
-              <p>{resultado.qrCode}</p>
-            </div>
-          )}
-
-          {resultado.metodo === 'card' && (
-            <div>
-              <h3>Status:</h3>
-              <p>{resultado.status}</p>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  )
+          <Link
+            href="/pedidos"
+            className="rounded-2xl border border-white/10 bg-white/5 p-6 transition hover:bg-white/10"
+          >
+            <h2 className="text-2xl font-bold">Pedidos</h2>
+            <p className="mt-2 text-slate-400">
+              Acompanhe os pagamentos e o histórico recente.
+            </p>
+          </Link>
+        </section>
+      </div>
+    </main>
+  );
 }
